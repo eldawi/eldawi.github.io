@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrthoForm AI</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-dna"></i> OrthoForm AI
+            </div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label>Step 1: Patient Imaging</label>
+                    <div class="upload-btn-wrapper">
+                        <button class="btn btn-outline"><i class="fa-solid fa-upload"></i> Upload Photo</button>
+                        <input type="file" id="imageInput" accept="image/*" />
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Step 2: Analysis Status</label>
+                    <div class="status-box" id="aiStatus">
+                        <i class="fa-solid fa-circle-info"></i> Waiting for input...
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Step 3: Simulation</label>
+                    <button id="simulateBtn" class="btn btn-primary" disabled>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Simulate Surgery
+                    </button>
+                    <div class="btn-row">
+                        <button id="resetBtn" class="btn btn-secondary" disabled>Reset</button>
+                        <button id="removeBtn" class="btn btn-danger" disabled>Remove</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                Powered by MediaPipe FaceMesh
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Left: Editor -->
+            <div class="view-container">
+                <div class="view-header">
+                    <span><i class="fa-solid fa-user-pen"></i> Interactive Planner</span>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="editorCanvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Right: Result -->
+            <div class="view-container">
+                <div class="view-header">
+                    <span><i class="fa-solid fa-image"></i> Predicted Outcome</span>
+                </div>
+                <div class="canvas-wrapper">
+                    <div id="resultPlaceholder" class="placeholder">Prediction will appear here</div>
+                    <img id="resultImage" class="result-img" style="display:none;">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

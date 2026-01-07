@@ -1,0 +1,62 @@
+:root {
+    --bg-dark: #0f172a;
+    --bg-panel: #1e293b;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --danger: #ef4444;
+}
+
+body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg-dark); color: var(--text-main); height: 100vh; overflow: hidden; }
+
+.app-container { display: flex; height: 100%; }
+
+.sidebar { width: 300px; background: var(--bg-panel); border-right: 1px solid var(--border); padding: 25px; display: flex; flex-direction: column; gap: 30px; }
+.brand { font-size: 1.4rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
+
+.control-group label { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 10px; }
+.upload-btn-wrapper { position: relative; overflow: hidden; width: 100%; }
+.upload-btn-wrapper input[type=file] { position: absolute; left: 0; top: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+
+.btn { width: 100%; padding: 12px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; transition: 0.2s; }
+.btn-outline { background: transparent; border: 2px dashed var(--border); color: var(--text-muted); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: var(--bg-dark); color: var(--text-muted); border: 1px solid var(--border); }
+.btn-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+.btn-row { display: flex; gap: 10px; margin-top: 10px; }
+
+.status-box { background: var(--bg-dark); padding: 10px; border-radius: 6px; font-size: 0.9rem; color: var(--text-muted); border: 1px solid var(--border); }
+
+.workspace { flex: 1; display: flex; padding: 20px; gap: 20px; }
+.view-container { flex: 1; background: var(--bg-panel); border-radius: 12px; border: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+.view-header { padding: 15px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.badge { font-size: 0.75rem; padding: 4px 8px; border-radius: 4px; background: var(--bg-dark); color: var(--text-muted); }
+.badge-green { color: #10b981; background: rgba(16, 185, 129, 0.1); }
+
+.canvas-wrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+    /* FIX: Force minimum height so canvas is never 0px */
+    min-height: 400px; 
+    width: 100%;
+}
+
+canvas {
+    /* FIX: Ensure canvas respects boundaries */
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+}
+
+.placeholder { color: var(--text-muted); }
+.result-img { max-width: 100%; max-height: 100%; }
